@@ -1,0 +1,61 @@
+@model IEnumerable<InventoryManagementSystem.Models.Sale>
+
+@{
+    ViewData["Title"] = "Sales";
+}
+
+<h2>Sales History</h2>
+
+<p>
+    <a asp-action="Create"
+       class="btn btn-success">
+        New Sale
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Invoice</th>
+
+            <th>Product</th>
+
+            <th>Customer</th>
+
+            <th>Quantity</th>
+
+            <th>Sale Price</th>
+
+            <th>Date</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.InvoiceNo</td>
+
+                <td>@item.Product?.ProductName</td>
+
+                <td>@item.Customer?.CustomerName</td>
+
+                <td>@item.Quantity</td>
+
+                <td>? @item.SalePrice.ToString("N2")</td>
+
+                <td>@item.SaleDate.ToString("dd-MM-yyyy")</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

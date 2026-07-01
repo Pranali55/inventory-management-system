@@ -1,0 +1,19 @@
+﻿@model InventoryManagementSystem.Models.Category
+
+<h2>Delete Category</h2>
+
+<h4>Are you sure you want to delete @Model.CategoryName?</h4>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="CategoryId" />
+
+    <button class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

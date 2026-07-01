@@ -1,0 +1,13 @@
+body {
+    background: #f4f6f9;
+}
+
+.card {
+    border: none;
+    box-shadow: 0px 3px 10px rgba(0,0,0,.15);
+}
+
+.nav-link:hover {
+    background: #495057;
+    border-radius: 5px;
+}

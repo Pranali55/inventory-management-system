@@ -1,0 +1,80 @@
+﻿@model IEnumerable<InventoryManagementSystem.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        Add Product
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+     <thead class="table-dark">
+
+        <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+        
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+               
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath"
+                             width="60"
+                             height="60" />
+                    }
+            </td>
+
+            <td>@item.ProductName</td>
+
+            <td>@item.Category?.CategoryName</td>
+
+            <td>@item.Price</td>
+
+            <td>@item.Quantity</td>
+
+            <td>
+
+                <a asp-action="Edit"
+                   asp-route-id="@item.ProductId"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@item.ProductId"
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+               
+
+                }
+
+       
+    </tbody>
+  
+
+</table>

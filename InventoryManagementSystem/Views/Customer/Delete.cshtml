@@ -1,0 +1,49 @@
+﻿@model InventoryManagementSystem.Models.Customer
+
+@{
+    ViewData["Title"] = "Delete Customer";
+}
+
+<h2>Delete Customer</h2>
+
+<div class="alert alert-danger">
+
+    <h4>
+        Are you sure you want to delete
+        <strong>@Model.CustomerName</strong>?
+    </h4>
+
+</div>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Phone</th>
+        <td>@Model.Phone</td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+
+    <tr>
+        <th>Address</th>
+        <td>@Model.Address</td>
+    </tr>
+
+</table>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="CustomerId" />
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

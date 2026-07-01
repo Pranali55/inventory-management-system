@@ -1,0 +1,53 @@
+@model IEnumerable<InventoryManagementSystem.Models.Purchase>
+
+@{
+    ViewData["Title"] = "Purchase History";
+}
+
+<h2>Purchase History</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        New Purchase
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Purchase ID</th>
+            <th>Product</th>
+            <th>Supplier</th>
+            <th>Quantity</th>
+            <th>Purchase Price</th>
+            <th>Purchase Date</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.PurchaseId</td>
+
+                <td>@item.Product?.ProductName</td>
+
+                <td>@item.Supplier?.SupplierName</td>
+
+                <td>@item.Quantity</td>
+
+                <td>? @item.PurchasePrice.ToString("N2")</td>
+
+                <td>@item.PurchaseDate.ToString("dd-MM-yyyy")</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

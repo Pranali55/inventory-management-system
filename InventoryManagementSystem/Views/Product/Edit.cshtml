@@ -1,0 +1,83 @@
+﻿@model InventoryManagementSystem.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit"
+      enctype="multipart/form-data"
+      method="post">
+
+   
+    <input type="hidden"
+           asp-for="ProductId" />
+
+    <div class="mb-3">
+
+        <label>Product Name</label>
+
+        <input asp-for="ProductName"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Category</label>
+
+        <select asp-for="CategoryId"
+                asp-items="ViewBag.Categories"
+                class="form-select">
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Price</label>
+
+        <input asp-for="Price"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Quantity</label>
+
+        <input asp-for="Quantity"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Description</label>
+
+        <textarea asp-for="Description"
+                  class="form-control">
+    </textarea>
+
+    </div>
+
+    <button class="btn btn-warning">
+        Update
+    </button>
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <img src="@Model.ImagePath"
+             width="120"
+             class="mb-3 border rounded" />
+    }
+    <div class="mb-3">
+
+        <label>Change Image</label>
+
+        <input asp-for="ImageFile"
+               class="form-control"
+               type="file" />
+
+    </div>
+</form>

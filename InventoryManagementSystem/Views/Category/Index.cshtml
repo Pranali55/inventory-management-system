@@ -1,0 +1,54 @@
+@model IEnumerable<InventoryManagementSystem.Models.Category>
+
+<h2>Categories</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        Add Category
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Category Name</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.CategoryId</td>
+
+                <td>@item.CategoryName</td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.CategoryId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.CategoryId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
